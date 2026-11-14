@@ -220,12 +220,12 @@ _buildctx: | clean base qemu
 	#
 	rm -rf $(_BUILD_DIR)
 	mkdir -p $(_BUILD_DIR)
-	ln base/$(_OS_BOARD_ARCH).tgz $(_BUILD_DIR)
+	ln base/$(_OS_BOARD_ARCH).tar $(_BUILD_DIR)
 	cp -a stages/common $(_BUILD_DIR)/stages
 	cp -a stages/$(OS)/* $(_BUILD_DIR)/stages
 	#
 	echo 'FROM scratch' > $(_dest)
-	echo 'ADD $(_OS_BOARD_ARCH).tgz /' >> $(_dest)
+	echo 'ADD $(_OS_BOARD_ARCH).tar /' >> $(_dest)
 	#
 	if [ $(__HOST_ARCH) = x86_64 ]; then \
 		ln qemu/qemu-$(ARCH)-static* $(_BUILD_DIR) \
@@ -255,7 +255,7 @@ _buildctx: | clean base qemu
 .PHONY: base
 base:
 	$(call say,"Ensuring base rootfs")
-	$(MAKE) -C base $(_OS_BOARD_ARCH).tgz
+	$(MAKE) -C base $(_OS_BOARD_ARCH).tar
 	$(call say,"Base rootfs is ready")
 
 

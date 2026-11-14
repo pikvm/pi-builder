@@ -36,8 +36,8 @@ toolbox: clean-all
 	$(call not_empty,ARCH_DIST_REPO_URL)
 	$(call not_empty,_TOOLBOX_IMAGE)
 	$(call not_empty,__HOST_ARCH)
-	if grep -q '^ADD %BASE_ROOTFS_TGZ%' Dockerfile.$(__HOST_ARCH); then ln ../base/arch-$(BOARD)-$(ARCH).tgz . ; fi
-	sed -e 's|%BASE_ROOTFS_TGZ%|arch-$(BOARD)-$(ARCH).tgz|g' Dockerfile.$(__HOST_ARCH) > Dockerfile
+	if grep -q '^ADD %BASE_ROOTFS_TAR%' Dockerfile.$(__HOST_ARCH); then ln ../base/arch-$(BOARD)-$(ARCH).tar . ; fi
+	sed -e 's|%BASE_ROOTFS_TAR%|arch-$(BOARD)-$(ARCH).tar|g' Dockerfile.$(__HOST_ARCH) > Dockerfile
 	cat Dockerfile.common >> Dockerfile
 	$(DOCKER) build \
 			--rm \
@@ -48,4 +48,4 @@ toolbox: clean-all
 
 
 clean-all:
-	rm -f *.tgz Dockerfile
+	rm -f *.tar Dockerfile

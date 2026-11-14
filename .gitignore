@@ -1,6 +1,8 @@
+/toolbox/*.tar
 /toolbox/*.tgz
 /toolbox/Dockerfile
 /qemu/.pkg.*/
+/base/*.tar*
 /base/*.tgz*
 /base/*.img*
 /nase/*.mnt

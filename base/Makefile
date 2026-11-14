@@ -35,10 +35,15 @@ _ARCH_LIST := \
 	$(call append,arch-,-aarch64,rpi3 rpi4 rpi5 zero2w)
 
 
-$(call append,,.tgz,$(_ARCH_LIST)):
+$(call append,,.tar,$(_ARCH_LIST)):
 	$(call notempty,ARCH_DIST_REPO_URL)
 	$(eval _arch = $(call contains,-arm,$@,armv7,aarch64))
-	curl -L -f $(ARCH_DIST_REPO_URL)/os/ArchLinuxARM-rpi-$(_arch)-latest.tar.gz -o $@.tmp
+	curl -L -f $(ARCH_DIST_REPO_URL)/os/ArchLinuxARM-rpi-$(_arch)-latest.tar.gz \
+		| gunzip -c \
+		| ../toolbox/mmtarfilter \
+			--pax-exclude='LIBARCHIVE.xattr.security.*' \
+			--pax-exclude='SCHILY.xattr.security.*' \
+		> $@.tmp
 	mv $@.tmp $@
 
 
@@ -48,8 +53,8 @@ _RPIOS_LIST := \
 	$(call append,rpios-,-aarch64,rpi3 rpi4 rpi5 zero2w)
 
 
-$(call append,,.tgz,$(_RPIOS_LIST)):
-	$(eval _base = $(subst .tgz,,$@))
+$(call append,,.tar,$(_RPIOS_LIST)):
+	$(eval _base = $(subst .tar,,$@))
 	$(MAKE) $(_base).img
 	mkdir $(_base).mnt
 	#
@@ -89,4 +94,4 @@ $(call append,,.img,$(_RPIOS_LIST)):
 
 # =====
 clean-all:
-	rm -f *.tgz *.tmp *.img *.xz
+	rm -f *.tar *.tmp *.img *.xz
